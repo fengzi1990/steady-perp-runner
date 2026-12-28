@@ -1,5 +1,10 @@
 # Steady Perp Runner
 
+[![make.fun · predicted-perps-week-01](https://make.fun/badge/predicted-perps-week-01.svg)](https://make.fun/bounty/predicted-perps-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+[![rank](https://make.fun/badge/predicted-perps-week-01/fengzi1990/steady-perp-runner/rank.svg)](https://make.fun/bounty/predicted-perps-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+[![reward](https://make.fun/badge/predicted-perps-week-01/fengzi1990/steady-perp-runner/reward.svg)](https://make.fun/bounty/predicted-perps-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-perps-week-01)
+
+
 Live crypto perpetuals paper-trading bot for the make.fun predicted.gg race (BTC/ETH perp, 1h EMA trend + volatility filter, small size, hard stops).
 
 Entry for make.fun bounty `predicted-perps-week-01` on predicted.gg (paper trading, no real funds).
