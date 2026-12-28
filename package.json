@@ -1,0 +1,12 @@
+{
+  "name": "steady-perp-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test test/logic.test.ts",
+    "dry-run": "node main.ts --once --dry-run --offline"
+  }
+}
