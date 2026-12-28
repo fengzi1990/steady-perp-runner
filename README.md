@@ -34,6 +34,32 @@ Zero third-party dependencies; Node 22.18+ built-ins only (fetch/crypto/fs).
 State lives in `./state/` (gitignored) and is reconciled against the API
 each cycle, so restarts do not duplicate orders.
 
+## Risk & operations notes
+
+- The 1h EMA trend signal is deliberately slow: it will miss sharp reversals
+  and can whipsaw in a sideways BTC/ETH range. The volatility filter and
+  small size exist so a whipsaw costs a few small losses, not one large one —
+  under MPPM(gamma=10) a single deep drawdown hurts the score far more than
+  the same loss spread over many small trades.
+- A hard stop is a trigger, not a guaranteed fill price. Fast perp moves can
+  gap through the stop, and funding payments on a held position quietly
+  bleed equity even when price goes nowhere; both are reasons to keep
+  notional small and to flatten before the race deadline rather than carry
+  a position into the final scoring window.
+- BTC and ETH perps are highly correlated in a sell-off, so holding both in
+  the same direction is closer to one doubled bet than to diversification.
+  Treat combined same-direction exposure as a single position when judging
+  whether size is still "small", and let the daily-loss and
+  weekly-drawdown kill switches halt new entries for the rest of the period
+  instead of trying to trade back to break-even the same day.
+- Before any live cycle, run the offline dry-run first and confirm the
+  reconciled `./state/` matches the API's open positions. If state and the
+  venue disagree, stop and reconcile manually — never delete state to "fix"
+  a mismatch, because the persisted `client_order_id` counter is what
+  prevents duplicate orders after a restart. After a kill switch trips,
+  check the log for which gate fired (daily loss vs. weekly drawdown)
+  before restarting; restarting into the same conditions just re-trips it.
+
 ## License
 
 MIT
